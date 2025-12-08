@@ -1,46 +1,82 @@
-import axios from 'axios';
-import React, { useState } from 'react';
-import Plot from '../components/Plot';
-
+import { useEffect } from "react";
+import "../styles/home.css"
 
 export default function Home() {
-    const [points, setPoints] = useState([]);
-    const [loading, setLoading] = useState(false);
-
-
-    async function getCluster() {
-        try {
-            setLoading(true);
-            const response = await axios.post(
-                "http://localhost:5000/cluster",
-                {},
-                { headers: { "Content-Type": "application/json" } }
-            );
-            setPoints(response.data);
-        } catch (err) {
-            console.error(err);
-        } finally {
-            setLoading(false);
-        }
-    }
-
-
-    const clusters = {};
-    points.forEach((p) => {
-        if (!clusters[p.cluster]) clusters[p.cluster] = [];
-        clusters[p.cluster].push(p);
-    });
-
+    useEffect(() => {
+        document.title = "Головна";
+    }, []);
 
     return (
-        <div className="page-container">
-            <h1 className="title">Візуалізація Кластерів</h1>
-            <p className="subtitle">Веб-інтерфейс для відображення результатів кластеризації даних</p>
-            <button className="action-btn" onClick={getCluster} disabled={loading}>
-                {loading ? "Завантаження..." : "Згенерувати кластери"}
-            </button>
-            <div className="plot-wrapper">
-                <Plot clusters={clusters} />
+        <div className="home-container">
+
+            <div className="home-card">
+
+                <h1 className="home-title">Вітаємо у ML-візуалізаторі!</h1>
+
+                <p className="home-text intro">
+                    ML-візуалізатор (Machine Learning Visualizer) -
+                    це веб-застосунок, який дозволяє наочно показувати, як працюють алгоритми машинного навчання,
+                    за допомогою візуалізації даних та моделей — у цьому випадку в 3D-просторі.
+                    <p style={{ marginTop: 0 }}>
+                        Цей веб-застосунок демонструє базові задачі інтелектуального аналізу даних
+                        за допомогою інтерактивної 3D-візуалізації.
+                        Метою є створення умов, подібних до лабораторних, де користувач може
+                        спостерігати, як працюють алгоритми машинного навчання в просторі ознак.
+
+                    </p>
+                </p>
+
+                <section className="home-section">
+                    <h2 className="home-subtitle">Що тут можна побачити?</h2>
+
+                    <p className="home-text">
+                        Застосунок містить дві основні демонстраційні задачі,
+                        що широко використовуються у машинному навчанні та аналізі даних:
+                    </p>
+
+                    <ul className="home-list">
+                        <li>
+                            <strong>Візуалізація кластерів (Cluster Visualization)</strong> —
+                            показує, як алгоритм групує дані на основі їхніх характеристик.
+                            На графіку можна побачити:
+                            <ul>
+                                <li>розподіл точок у 3D-просторі;</li>
+                                <li>кольорове позначення різних кластерів;</li>
+                                <li>взаємне розташування груп даних.</li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <strong>Межа рішення (Decision Boundary)</strong> —
+                            демонструє, як модель класифікації розділяє простір на області,
+                            що належать до різних класів.
+                            У 3D-візуалізації ви можете бачити:
+                            <ul>
+                                <li>вхідні точки та їхні класи;</li>
+                                <li>поверхню, яка виконує розділення;</li>
+                                <li>залежність структури межі від розподілу даних.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section className="home-section">
+                    <h2 className="home-subtitle">Призначення застосунку</h2>
+
+                    <p className="home-text">
+                        Проєкт створений як частина курсової роботи та служить платформою
+                        для демонстрації принципів машинного навчання.
+                        Завдяки інтерактивним 3D-графікам можна:
+                    </p>
+
+                    <ul className="home-list">
+                        <li>розуміти, як працюють алгоритми кластеризації та класифікації;</li>
+                        <li>вивчати розташування даних у просторі ознак;</li>
+                        <li>оцінювати якість групування або розділення;</li>
+                        <li>наочно аналізувати результати генерації штучних даних.</li>
+                    </ul>
+                </section>
+
             </div>
         </div>
     );
