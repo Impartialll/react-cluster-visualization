@@ -37,7 +37,7 @@ def decision_boundary():
 
     X, y = make_blobs(n_samples=n_samples, centers=2, n_features=3, cluster_std=2.0)
 
-    model = SVC(kernel="rbf", gamma='scale')
+    model = SVC(kernel="rbf", gamma=0.5)
     model.fit(X, y)
 
     xx, yy = np.meshgrid(
