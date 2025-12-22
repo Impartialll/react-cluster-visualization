@@ -37,19 +37,21 @@ def decision_boundary():
 
     X, y = make_blobs(n_samples=n_samples, centers=2, n_features=3, cluster_std=2.0)
 
-    model = SVC(kernel="rbf", gamma=0.5)
+    model = SVC(kernel="linear")
     model.fit(X, y)
+    
+    w = model.coef_[0]
+    b = model.intercept_[0]
 
     xx, yy = np.meshgrid(
         np.linspace(X[:, 0].min() - 2, X[:, 0].max() + 2, 30),
         np.linspace(X[:, 1].min() - 2, X[:, 1].max() + 2, 30)
     )
 
-    zz = np.zeros_like(xx)
-    for i in range(xx.shape[0]):
-        for j in range(xx.shape[1]):
-            point = np.array([[xx[i, j], yy[i, j], 0]])
-            zz[i, j] = -model.decision_function(point) / model.coef_[0][2] if hasattr(model, "coef_") else 0
+    if w[2] != 0:
+        zz = -(w[0] * xx + w[1] * yy + b) / w[2]
+    else:
+        zz = np.zeros_like(xx)
 
     points = [
         {"x": float(X[i][0]), "y": float(X[i][1]), "z": float(X[i][2]), "label": int(y[i])}
